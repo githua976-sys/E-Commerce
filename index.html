@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>VoltEdge – Smart Electronics</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+<style>
+
+/* ==========================
+   ROOT VARIABLES (Branding)
+========================== */
+
+:root {
+  --primary: #2563eb;
+  --primary-dark: #1e40af;
+  --accent: #f97316;
+  --bg: #f8fafc;
+  --card-bg: #ffffff;
+  --text-dark: #1e293b;
+  --text-light: #64748b;
+  --radius: 12px;
+  --transition: 0.3s ease;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Inter', sans-serif;
+}
+
+body {
+  background: var(--bg);
+  color: var(--text-dark);
+  line-height: 1.6;
+}
+
+/* ==========================
+   HEADER
+========================== */
+
+header {
+  background: white;
+  padding: 1rem 2rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+}
+
+.logo {
+  font-weight: 700;
+  font-size: 1.5rem;
+  color: var(--primary);
+}
+
+.filters select {
+  padding: 0.5rem;
+  margin-left: 1rem;
+  border-radius: 6px;
+  border: 1px solid #ddd;
+  cursor: pointer;
+}
+
+/* ==========================
+   PRODUCT GRID
+========================== */
+
+.container {
+  display: grid;
+  grid-template-columns: 3fr 1fr;
+  gap: 2rem;
+  padding: 2rem;
+}
+
+.products {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  gap: 1.5rem;
+}
+
+/* ==========================
+   PRODUCT CARD
+========================== */
+
+.card {
+  background: var(--card-bg);
+  border-radius: var(--radius);
+  overflow: hidden;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+  transition: transform var(--transition), box-shadow var(--transition);
+  position: relative;
+}
+
+.card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 12px 24px rgba(0,0,0,0.1);
+}
+
+.card img {
+  width: 100%;
+  height: 180px;
+  object-fit: cover;
+}
+
+.card-content {
+  padding: 1rem;
+}
+
+.card h3 {
+  font-size: 1rem;
+  font-weight: 600;
+  margin-bottom: 0.5rem;
+}
+
+.price {
+  font-weight: 700;
+  color: var(--primary);
+  margin-bottom: 0.5rem;
+}
+
+.rating {
+  color: #fbbf24;
+  font-size: 0.9rem;
+  margin-bottom: 0.8rem;
+}
+
+.btn {
+  display: inline-block;
+  background: var(--primary);
+  color: white;
+  padding: 0.6rem 1rem;
+  border-radius: 8px;
+  text-decoration: none;
+  font-size: 0.9rem;
+  transition: background var(--transition), transform var(--transition);
+}
+
+.btn:hover {
+  background: var(--primary-dark);
+  transform: scale(1.05);
+}
+
+/* ==========================
+   SHOPPING CART SIDEBAR
+========================== */
+
+.cart {
+  background: white;
+  padding: 1.5rem;
+  border-radius: var(--radius);
+  box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+  height: fit-content;
+  position: sticky;
+  top: 100px;
+}
+
+.cart h2 {
+  font-size: 1.2rem;
+  margin-bottom: 1rem;
+}
+
+.cart-item {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 0.8rem;
+  font-size: 0.9rem;
+}
+
+.checkout {
+  margin-top: 1rem;
+  background: var(--accent);
+  text-align: center;
+  padding: 0.7rem;
+  border-radius: 8px;
+  color: white;
+  cursor: pointer;
+  transition: opacity var(--transition);
+}
+
+.checkout:hover {
+  opacity: 0.85;
+}
+
+/* ==========================
+   MODAL (CSS Only)
+========================== */
+
+.modal {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0,0,0,0.6);
+  display: none;
+  justify-content: center;
+  align-items: center;
+}
+
+.modal:target {
+  display: flex;
+}
+
+.modal-content {
+  background: white;
+  padding: 2rem;
+  border-radius: var(--radius);
+  width: 90%;
+  max-width: 500px;
+  animation: fadeIn 0.4s ease;
+}
+
+.modal-content img {
+  width: 100%;
+  border-radius: var(--radius);
+  margin-bottom: 1rem;
+}
+
+.close {
+  text-align: right;
+  display: block;
+  margin-top: 1rem;
+  color: var(--primary);
+  text-decoration: none;
+  font-weight: bold;
+}
+
+/* ==========================
+   ANIMATIONS
+========================== */
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: scale(0.9);}
+  to { opacity: 1; transform: scale(1);}
+}
+
+/* ==========================
+   RESPONSIVE DESIGN
+========================== */
+
+@media(max-width: 900px) {
+  .container {
+    grid-template-columns: 1fr;
+  }
+  .cart {
+    position: relative;
+    top: 0;
+  }
+}
+
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="logo">VoltEdge</div>
+  <div class="filters">
+    <label>Category:</label>
+    <select>
+      <option>All</option>
+      <option>Headphones</option>
+      <option>Smartphones</option>
+      <option>Laptops</option>
+    </select>
+    <label>Sort:</label>
+    <select>
+      <option>Featured</option>
+      <option>Price: Low to High</option>
+      <option>Price: High to Low</option>
+      <option>Top Rated</option>
+    </select>
+  </div>
+</header>
+
+<div class="container">
+
+  <!-- PRODUCT GRID -->
+  <div class="products">
+
+    <div class="card">
+      <img src="https://images.unsplash.com/photo-1518444065439-e933c06ce9cd?w=600" alt="">
+      <div class="card-content">
+        <h3>Noise-Canceling Headphones</h3>
+        <div class="price">$199</div>
+        <div class="rating">★★★★★</div>
+        <a href="#product1" class="btn">View Details</a>
+      </div>
+    </div>
+
+    <div class="card">
+      <img src="https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?w=600" alt="">
+      <div class="card-content">
+        <h3>Smartphone Pro X</h3>
+        <div class="price">$899</div>
+        <div class="rating">★★★★☆</div>
+        <a href="#product2" class="btn">View Details</a>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- CART SIDEBAR -->
+  <div class="cart">
+    <h2>Your Cart</h2>
+    <div class="cart-item">
+      <span>Headphones</span>
+      <span>$199</span>
+    </div>
+    <div class="cart-item">
+      <span>Smartphone</span>
+      <span>$899</span>
+    </div>
+    <hr>
+    <div class="cart-item">
+      <strong>Total</strong>
+      <strong>$1098</strong>
+    </div>
+    <div class="checkout">Proceed to Checkout</div>
+  </div>
+
+</div>
+
+<!-- MODAL 1 -->
+<div id="product1" class="modal">
+  <div class="modal-content">
+    <h2>Noise-Canceling Headphones</h2>
+    <img src="https://images.unsplash.com/photo-1518444065439-e933c06ce9cd?w=600">
+    <p>Experience immersive sound with premium active noise cancellation.</p>
+    <div class="price">$199</div>
+    <a href="#" class="close">Close</a>
+  </div>
+</div>
+
+<!-- MODAL 2 -->
+<div id="product2" class="modal">
+  <div class="modal-content">
+    <h2>Smartphone Pro X</h2>
+    <img src="https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?w=600">
+    <p>Next-generation smartphone with cutting-edge performance.</p>
+    <div class="price">$899</div>
+    <a href="#" class="close">Close</a>
+  </div>
+</div>
+
+</body>
+</html>
